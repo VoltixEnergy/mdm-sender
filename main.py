@@ -30,7 +30,8 @@ while True:
   # adiciona o calculo do CRC-32 (Cyclical Redundancy Check c/ 32 Bits) no final do pacote
   # total: 28 bytes
   # vídeo sobre o CRC-32: https://www.youtube.com/watch?v=niN94QR5v0Y
-  packet = body + struct.pack(">I", zlib.crc32(body))
+  crc = zlib.crc32(body)
+  packet = body + struct.pack(">I", crc)
   if random.randint(0, 999) == 247:
     bodyFake = struct.pack(">IIdd", METER_ID - 1, sequence_number + 1, time.time() -3, kwh +2)
     packet = body + struct.pack(">I", zlib.crc32(bodyFake))
@@ -41,6 +42,5 @@ while True:
 
   # Exibe informações adicionais do pacote
   timestamp = time.time()
-  crc = zlib.crc32(body)
   print(f"id = {METER_ID} | seq = {sequence_number} | ts = {timestamp:.3f} | kwh = {kwh:.2f} | crc = {crc}")
   time.sleep(TIME_TO_SLEEP)
