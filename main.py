@@ -17,7 +17,7 @@ sequence_number = 1
 
 while True:
   # variação do consumo
-  kwh += random.uniform(0.02, 0.07) 
+  kwh += random.uniform(2, 7) * TIME_TO_SLEEP
 
   # monta o corpo do pacote
   # ">": big-endian, ordem de bytes de rede, o mesmo que o Java usa por padrão
