@@ -18,6 +18,7 @@ sequence_number = 1
 while True:
   # variação do consumo
   kwh += random.uniform(0.00001, 0.00007) * TIME_TO_SLEEP
+  timestamp = time.time()
 
   # monta o corpo do pacote
   # ">": big-endian, ordem de bytes de rede, o mesmo que o Java usa por padrão
@@ -25,7 +26,7 @@ while True:
   # "d": double de 8 bytes (timestamp em segundos e kwh)
   # total: 24 bytes
   # vídeo sobre endianness: https://www.youtube.com/watch?v=LxvFb63OOs8
-  body = struct.pack(">IIdd", METER_ID, sequence_number, time.time(), kwh)
+  body = struct.pack(">IIdd", METER_ID, sequence_number, timestamp, kwh)
 
   # adiciona o calculo do CRC-32 (Cyclical Redundancy Check c/ 32 Bits) no final do pacote
   # total: 28 bytes
@@ -41,6 +42,5 @@ while True:
   sequence_number += 1
 
   # Exibe informações adicionais do pacote
-  timestamp = time.time()
-  print(f"id = {METER_ID} | seq = {sequence_number} | ts = {timestamp:.3f} | kwh = {kwh:.2f} | crc = {crc}")
+  print(f"id = {METER_ID} | seq = {sequence_number} | ts = {int(timestamp * 1000)} | kwh = {kwh:.2f} | crc = {crc}")
   time.sleep(TIME_TO_SLEEP)
