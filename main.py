@@ -34,7 +34,7 @@ while True:
   crc = zlib.crc32(body)
   packet = body + struct.pack(">I", crc)
 
-  rand = random.randint(0, 999)
+  rand = random.randint(0, 9999)
 
   # simular CRC inválido/perda de pacote
   if rand == 247:
@@ -42,21 +42,21 @@ while True:
     packet = body + struct.pack(">I", zlib.crc32(bodyFake))
 
   # simular pacotes fora de ordem
-  elif rand == 247 +1:
-    body = struct.pack(">IIdd", METER_ID, sequence_number - random.randint(1, 10), time.time(), kwh)
-    packet = body + struct.pack(">I", zlib.crc32(body))
+  # elif rand == 247 +1:
+  #   body = struct.pack(">IIdd", METER_ID, sequence_number - random.randint(1, 10), time.time(), kwh)
+  #   packet = body + struct.pack(">I", zlib.crc32(body))
 
-  # simular pacote repetido
-  elif rand == 247 +2:
-    sequence_number -= 1
-    body = struct.pack(">IIdd", METER_ID, sequence_number, time.time(), kwh)
-    packet = body + struct.pack(">I", zlib.crc32(body))
+  # # simular pacote repetido
+  # elif rand == 247 +2:
+  #   sequence_number -= 1
+  #   body = struct.pack(">IIdd", METER_ID, sequence_number, time.time(), kwh)
+  #   packet = body + struct.pack(">I", zlib.crc32(body))
 
-  # simular pacotes perdidos
-  elif rand == 247 +2:
-    sequence_number += random.randint(1, 10)
-    body = struct.pack(">IIdd", METER_ID, sequence_number, time.time(), kwh)
-    packet = body + struct.pack(">I", zlib.crc32(body))
+  # # simular pacotes perdidos
+  # elif rand == 247 +2:
+  #   sequence_number += random.randint(1, 10)
+  #   body = struct.pack(">IIdd", METER_ID, sequence_number, time.time(), kwh)
+  #   packet = body + struct.pack(">I", zlib.crc32(body))
     
   # envia pacote no ip e porta
   sock.sendto(packet, (IP_MDM_RECEIVER, PORT_MDM_RECEIVER))
